@@ -39,9 +39,13 @@ export function NoteList({ initialNotes }: { initialNotes: Note[] }) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+    <div className="snap-y snap-mandatory h-full w-full overflow-y-scroll">
       {filteredNotes.map((note) => (
-        <NoteCard key={note.id} note={note} />
+        <div key={note.id} className="snap-start w-full h-full flex items-center justify-center p-4 md:p-8">
+          <div className="w-full h-full max-w-4xl max-h-[80vh]">
+            <NoteCard note={note} />
+          </div>
+        </div>
       ))}
     </div>
   );

@@ -38,7 +38,7 @@ export function AppSidebar({ categories }: { categories: Category[] }) {
       <SidebarHeader>
         <div className="flex items-center gap-2">
           <Logo className="size-6 text-primary" />
-          <span className="text-lg font-bold">RecallEase</span>
+          <span className="text-lg font-bold">Rada</span>
         </div>
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />

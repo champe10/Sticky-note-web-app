@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'RecallEase',
+  title: 'Rada',
   description: 'A sticky note app with smart reminders.',
 };
 

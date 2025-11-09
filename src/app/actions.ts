@@ -1,10 +1,44 @@
-
 'use server';
 
 import { z } from 'zod';
-import { saveNote, deleteNote } from '@/lib/data';
 import { revalidatePath } from 'next/cache';
 import { suggestReminderTimes } from '@/ai/flows/smart-reminder-suggestions';
+import { notes } from '@/lib/data';
+import type { Note } from '@/lib/types';
+
+// Simulate API latency
+const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+export async function saveNote(noteData: Omit<Note, 'id' | 'createdAt'> & { id?: string }): Promise<Note> {
+  await delay(500);
+  if (noteData.id) {
+    const index = notes.findIndex(n => n.id === noteData.id);
+    if (index !== -1) {
+      notes[index] = { ...notes[index], ...noteData, id: noteData.id };
+      revalidatePath('/');
+      return notes[index];
+    }
+  }
+
+  const newNote: Note = {
+    ...noteData,
+    id: Date.now().toString(),
+    createdAt: new Date().toISOString(),
+  };
+  notes.push(newNote);
+  revalidatePath('/');
+  return newNote;
+}
+
+export async function deleteNote(id: string): Promise<void> {
+  await delay(500);
+  const noteIndex = notes.findIndex(note => note.id === id);
+  if (noteIndex > -1) {
+    notes.splice(noteIndex, 1);
+  }
+  revalidatePath('/');
+}
+
 
 const noteSchema = z.object({
   id: z.string().optional(),

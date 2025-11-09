@@ -1,8 +1,10 @@
+
 'use client';
 
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Search, Plus } from 'lucide-react';
+import * as LucideIcons from 'lucide-react';
 import {
   SidebarHeader,
   SidebarMenu,
@@ -53,7 +55,7 @@ export function AppSidebar({ categories }: { categories: Category[] }) {
         <SidebarMenu>
           {categories.map((category) => {
             if (category.id === 'all') return null;
-            const Icon = category.icon;
+            const Icon = (LucideIcons as any)[category.icon] || LucideIcons.File;
             const href =
               category.id === 'all'
                 ? '/'

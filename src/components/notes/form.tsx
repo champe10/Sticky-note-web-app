@@ -40,8 +40,8 @@ import {
 } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import { saveNoteAction, getSmartReminderSuggestionsAction } from '@/app/actions';
-import type { Note } from '@/lib/types';
-import { CATEGORIES } from '@/lib/data';
+import type { Note, Category } from '@/lib/types';
+import { getCategories } from '@/lib/data';
 
 const noteFormSchema = z.object({
   id: z.string().optional(),
@@ -65,7 +65,18 @@ export function NoteForm({
   const [isSaving, startSaveTransition] = React.useTransition();
   const [isSuggesting, startSuggestTransition] = React.useTransition();
   const [suggestions, setSuggestions] = React.useState<string[]>([]);
+  const [categories, setCategories] = React.useState<Category[]>([]);
   const { toast } = useToast();
+
+  React.useEffect(() => {
+    async function fetchCategories() {
+      const cats = await getCategories();
+      setCategories(cats);
+    }
+    if (open) {
+      fetchCategories();
+    }
+  }, [open]);
 
   const defaultValues: Partial<NoteFormValues> = note
     ? {
@@ -182,7 +193,7 @@ export function NoteForm({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {CATEGORIES.filter(c => c.id !== 'all').map((cat) => (
+                        {categories.filter(c => c.id !== 'all').map((cat) => (
                           <SelectItem key={cat.id} value={cat.id}>
                             {cat.name}
                           </SelectItem>

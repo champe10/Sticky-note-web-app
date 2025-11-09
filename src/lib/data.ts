@@ -1,18 +1,14 @@
-'use server';
-
 import { Note, Category } from './types';
-import { Briefcase, Lightbulb, User, Bell } from 'lucide-react';
-import { revalidatePath } from 'next/cache';
 
-const CATEGORIES: Category[] = [
-  { id: 'all', name: 'All Notes', icon: () => null },
-  { id: 'work', name: 'Work', icon: Briefcase },
-  { id: 'personal', name: 'Personal', icon: User },
-  { id: 'ideas', name: 'Ideas', icon: Lightbulb },
-  { id: 'reminders', name: 'Reminders', icon: Bell },
+export const CATEGORIES: Category[] = [
+  { id: 'all', name: 'All Notes', icon: 'Home' },
+  { id: 'work', name: 'Work', icon: 'Briefcase' },
+  { id: 'personal', name: 'Personal', icon: 'User' },
+  { id: 'ideas', name: 'Ideas', icon: 'Lightbulb' },
+  { id: 'reminders', name: 'Reminders', icon: 'Bell' },
 ];
 
-let notes: Note[] = [
+export let notes: Note[] = [
   {
     id: '1',
     title: 'Project Proposal',
@@ -60,33 +56,6 @@ export async function getNotes(): Promise<Note[]> {
 export async function getNote(id: string): Promise<Note | undefined> {
   await delay(100);
   return notes.find(note => note.id === id);
-}
-
-export async function saveNote(noteData: Omit<Note, 'id' | 'createdAt'> & { id?: string }): Promise<Note> {
-  await delay(500);
-  if (noteData.id) {
-    const index = notes.findIndex(n => n.id === noteData.id);
-    if (index !== -1) {
-      notes[index] = { ...notes[index], ...noteData };
-      revalidatePath('/');
-      return notes[index];
-    }
-  }
-
-  const newNote: Note = {
-    ...noteData,
-    id: Date.now().toString(),
-    createdAt: new Date().toISOString(),
-  };
-  notes.push(newNote);
-  revalidatePath('/');
-  return newNote;
-}
-
-export async function deleteNote(id: string): Promise<void> {
-  await delay(500);
-  notes = notes.filter(note => note.id !== id);
-  revalidatePath('/');
 }
 
 export async function getCategories(): Promise<Category[]> {

@@ -48,16 +48,16 @@ export function NoteCard({ note }: { note: Note }) {
 
   return (
     <Card
-      className="flex h-full flex-col bg-note/70 dark:bg-note/20 shadow-lg"
+      className="flex h-full flex-col bg-note shadow-lg"
       style={{ transform: `rotate(${rotation}deg)` }}
     >
       <CardHeader>
-        <CardTitle className="font-headline">{note.title}</CardTitle>
-        <CardDescription>
+        <CardTitle className="font-headline text-2xl">{note.title}</CardTitle>
+        <CardDescription className="text-base">
           Created {formatDistanceToNow(parseISO(note.createdAt), { addSuffix: true })}
         </CardDescription>
       </CardHeader>
-      <CardContent className="flex-grow whitespace-pre-wrap text-sm">
+      <CardContent className="flex-grow whitespace-pre-wrap text-lg">
         {note.content}
       </CardContent>
       <CardFooter className="flex flex-col items-start gap-4">
@@ -69,7 +69,7 @@ export function NoteCard({ note }: { note: Note }) {
           ))}
         </div>
         {note.reminder && (
-          <div className="flex items-center gap-2 text-sm text-primary font-semibold">
+          <div className="flex items-center gap-2 text-base text-primary font-semibold">
             <Bell className="size-4" />
             <span>{formatDistanceToNow(parseISO(note.reminder), { addSuffix: true })}</span>
           </div>
